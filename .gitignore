@@ -1,0 +1,2 @@
+# Built locally by build.ps1; the release compiles TeamsUia.cs instead.
+TeamsUia.dll

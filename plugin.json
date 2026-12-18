@@ -1,0 +1,104 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LingCore/WinShun-plugins/main/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "terryteng.chatinteams",
+  "name": {
+    "zh": "Teams 聊天",
+    "en": "Teams chats"
+  },
+  "version": "1.0.0",
+  "description": {
+    "zh": "tm 名字：搜索新版 Teams 侧栏里的聊天、群聊和会议聊天（支持拼音和首字母），Enter 在 Teams 里打开；tm 名字 > 内容：把回复填进 Teams 的输入框，由你按发送",
+    "en": "tm <name>: find chats, group chats and meeting chats in the new Teams sidebar (pinyin and initials work too) and open one with Enter; tm <name> > <text>: put a reply into Teams' compose box for you to send"
+  },
+  "author": "terryteng",
+  "license": "MIT",
+  "minWinShun": "0.55.0",
+  "runtime": {
+    "mode": "resident",
+    "program": "powershell",
+    "script": "main.ps1",
+    "timeoutMs": 15000,
+    "idleExitSec": 1800,
+    "memoryMB": 256
+  },
+  "permissions": [
+    "processes",
+    "ui",
+    "notifications"
+  ],
+  "commands": [
+    {
+      "id": "chats",
+      "keyword": "tm",
+      "title": {
+        "zh": "Teams 聊天",
+        "en": "Teams chats"
+      },
+      "description": {
+        "zh": "搜索并打开 Teams 的聊天和群聊",
+        "en": "Find and open Teams chats and group chats"
+      },
+      "icon": "app:MSTeams_8wekyb3d8bbwe!MSTeams",
+      "hint": {
+        "zh": "聊天名字或拼音；名字 > 内容 快速回复；空着列出侧栏里的聊天",
+        "en": "Chat name or pinyin; name > text to reply; empty lists the sidebar's chats"
+      },
+      "actions": [
+        {
+          "id": "open",
+          "title": {
+            "zh": "在 Teams 中打开",
+            "en": "Open in Teams"
+          },
+          "key": "Enter"
+        },
+        {
+          "id": "copy",
+          "title": {
+            "zh": "复制最后一条消息",
+            "en": "Copy last message"
+          },
+          "key": "Ctrl+Enter"
+        },
+        {
+          "id": "reply",
+          "title": {
+            "zh": "回复…",
+            "en": "Reply…"
+          },
+          "key": "Shift+Enter"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "key": "matchPreview",
+      "type": "bool",
+      "title": {
+        "zh": "也按最后一条消息的内容匹配",
+        "en": "Also match the last message"
+      },
+      "default": true
+    },
+    {
+      "key": "meetingChats",
+      "type": "bool",
+      "title": {
+        "zh": "列出会议聊天",
+        "en": "List meeting chats"
+      },
+      "default": true
+    },
+    {
+      "key": "maxRows",
+      "type": "number",
+      "title": {
+        "zh": "最多列出",
+        "en": "Rows at most"
+      },
+      "default": 50
+    }
+  ]
+}
